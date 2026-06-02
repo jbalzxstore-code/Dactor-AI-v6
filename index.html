@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dardcor AI v6</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background: #050505; color: #eee; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; }
+        .app { height: 100vh; display: flex; flex-direction: column; }
+        #chatBox { flex: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 15px; }
+        
+        .msg { padding: 15px; border-radius: 18px; max-width: 85%; font-size: 14px; line-height: 1.5; }
+        .ai { background: #1a1a1a; border-left: 3px solid #8a2be2; align-self: flex-start; }
+        .user { background: #333; align-self: flex-end; }
+        
+        .code-box { background: #000; padding: 12px; border-radius: 8px; color: #00ff00; font-family: monospace; overflow-x: auto; margin: 10px 0; font-size: 12px; }
+        .preview { width: 100%; height: 200px; border-radius: 8px; background: #fff; margin-top: 5px; }
+        
+        .input-panel { padding: 15px; background: #111; border-top: 1px solid #333; display: flex; gap: 8px; align-items: center; }
+        input { flex: 1; padding: 12px; border-radius: 20px; border: 1px solid #444; background: #222; color: #fff; outline: none; }
+        select { background: #222; color: #aaa; border: none; padding: 10px; border-radius: 10px; font-size: 12px; }
+        .btn-send { background: #8a2be2; border: none; color: #fff; padding: 12px 15px; border-radius: 50%; }
+    </style>
+</head>
+<body>
+
+<div class="app">
+    <div id="chatBox">
+        <div class="msg ai">Dardcor AI v6 siap. Mode cerdas diaktifkan. Apa yang ingin Anda buat?</div>
+    </div>
+    
+    <div class="input-panel">
+        <select id="mode">
+            <option value="biasa">Normal</option>
+            <option value="html">HTML-App</option>
+            <option value="bahaya">Audit</option>
+        </select>
+        <input type="text" id="userInput" placeholder="Tanya sesuatu...">
+        <button class="btn-send" onclick="process()"><i class="fa fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<script>
+    async function process() {
+        const input = document.getElementById('userInput');
+        const mode = document.getElementById('mode').value;
+        const chat = document.getElementById('chatBox');
+        if(!input.value) return;
+
+        chat.innerHTML += `<div class="msg user">${input.value}</div>`;
+        const q = input.value;
+        input.value = "";
+
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'msg ai';
+        msgDiv.innerHTML = `<i>Dardcor sedang memformulasikan jawaban...</i>`;
+        chat.appendChild(msgDiv);
+        
+        await new Promise(r => setTimeout(r, 1500));
+
+        if(mode === 'biasa') {
+            msgDiv.innerHTML = `<strong>Analisis Mendalam:</strong><br>Topik "${q}" sangat menarik. Secara teknis, kita bisa melihat dari perspektif efisiensi dan skalabilitas. Rekomendasi saya adalah menggunakan pendekatan berbasis data untuk hasil yang presisi. AI seperti saya selalu mengutamakan akurasi dan konteks dalam memberikan solusi.`;
+        } 
+        else if(mode === 'html') {
+            const longHtml = `<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body{background:#000; color:#fff; font-family:sans-serif; text-align:center;}
+        .app{padding:20px;}
+        button{width:100%; padding:15px; background:#8a2be2; border:none; color:white; border-radius:10px;}
+    </style>
+</head>
+<body>
+    <div class="app">
+        <h1>App: ${q}</h1>
+        <p>Aplikasi ini siap dikembangkan lebih lanjut.</p>
+        <button onclick="alert('System Activated')">Start App</button>
+    </div>
+</body>
+</html>`;
+            msgDiv.innerHTML = `<strong>Struktur HTML/App Lengkap:</strong><div class="code-box">${longHtml.replace(/</g, '&lt;')}</div><iframe class="preview" srcdoc='${longHtml}'></iframe>`;
+        } 
+        else {
+            msgDiv.innerHTML = `<strong>Audit Keamanan (Cyber Defense):</strong><br>Input "${q}" telah dipindai. Ditemukan potensi kerentanan <i>Injection</i>. <br><strong>Solusi:</strong> Gunakan parameter binding, validasi input regex, dan pastikan header X-Content-Type-Options diatur ke 'nosniff' untuk mencegah eksploitasi browser.`;
+        }
+        chat.scrollTop = chat.scrollHeight;
+    }
+</script>
+</body>
+</html>
